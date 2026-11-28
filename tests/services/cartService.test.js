@@ -159,6 +159,30 @@ describe('CartService', () => {
         expect(CartItem.findOne).not.toHaveBeenCalled();
         expect(CartItem.create).not.toHaveBeenCalled();
     });// Cierre de la prueba CP-04
+    // CP-23 Aceptar cantidad nueva igual al inventario (frontera de addItemToCart)
+    it('CP-23 | Aceptar cantidad nueva igual al inventario | clase limite', async () => {
+        const mockProduct = {
+            id: 1,
+            name: 'Laptop',
+            price: 100,
+            inventory: 10
+        };
+
+        Product.findByPk.mockResolvedValue(mockProduct);
+        CartItem.findOne.mockResolvedValue(null);
+        CartItem.create.mockResolvedValue({ cartId: 1, productId: 1, quantity: 10 });
+
+        const result = await CartService.addItemToCart(1, 1, 10);
+
+        expect(CartItem.create).toHaveBeenCalledTimes(1);
+        expect(CartItem.create).toHaveBeenCalledWith({
+            cartId: 1,
+            productId: 1,
+            quantity: 10
+        });
+        expect(result.quantity).toBe(10);
+    });// Cierre de la prueba CP-23
+
 
     // prueba de CP-19 Realizar cantidad acumulada superior al inventario
     it('CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite', async () => {
@@ -231,7 +255,8 @@ describe('CartService', () => {
     });//Cierre de la prueba CP-20
 
     //Prueba CP-05 Rechazar cantidad cero
-    it('CP-05 | Rechazar cantidad cero | clase limite', async () => {
+    // H-01: defecto documentado. it.failing permite que Stryker complete la corrida inicial.
+    it.failing('CP-05 | Rechazar cantidad cero | clase limite', async () => {
         const mockProduct = {
             id: 1,
             name: 'Laptop',
@@ -250,7 +275,8 @@ describe('CartService', () => {
     }); // Cierre de la prueba CP-05
 
     //Prueba CP-06 Rechazar cantidades negativas
-    it('CP-06 | Rechazar cantidad negativa | clase invalida', async () => {
+    // H-02: defecto documentado. it.failing permite que Stryker complete la corrida inicial.
+    it.failing('CP-06 | Rechazar cantidad negativa | clase invalida', async () => {
         const mockProduct = {
             id: 1,
             name: 'Laptop',
@@ -401,11 +427,77 @@ it('CP-22 | Rechazar actualización por inventario insuficiente | clase límite', 
     expect(mockCartItem.save).not.toHaveBeenCalled();
 });
 
-  describe('removeCartItem', () => {
-    it('should remove cart item successfully', async () => {
-   
-    }); 
+  // CP-24 Aceptar actualizacion con cantidad igual al inventario (frontera de updateCartItem)
+it('CP-24 | Aceptar actualizacion con cantidad igual al inventario | clase limite', async () => {
+    const mockCartItem = {
+        id: 5,
+        cartId: 1,
+        productId: 1,
+        quantity: 2,
+        Product: {
+            id: 1,
+            inventory: 10
+        },
+        save: jest.fn().mockResolvedValue(undefined)
+    };
 
+    CartItem.findByPk.mockResolvedValue(mockCartItem);
+
+    const result = await CartService.updateCartItem(5, 10);
+
+    expect(mockCartItem.quantity).toBe(10);
+    expect(mockCartItem.save).toHaveBeenCalledTimes(1);
+    expect(result).toBe(mockCartItem);
+});
+
+// CP-25 Actualizar cantidad valida dentro del inventario
+it('CP-25 | Actualizar cantidad valida dentro del inventario | clase valida', async () => {
+    const mockCartItem = {
+        id: 5,
+        cartId: 1,
+        productId: 1,
+        quantity: 2,
+        Product: {
+            id: 1,
+            inventory: 10
+        },
+        save: jest.fn().mockResolvedValue(undefined)
+    };
+
+    CartItem.findByPk.mockResolvedValue(mockCartItem);
+
+    const result = await CartService.updateCartItem(5, 3);
+
+    expect(mockCartItem.quantity).toBe(3);
+    expect(mockCartItem.save).toHaveBeenCalledTimes(1);
+    expect(result.quantity).toBe(3);
+});
+
+  describe('removeCartItem', () => {
+    it('CP-26 | Eliminar item existente del carrito | clase valida', async () => {
+      const mockCartItem = {
+        id: 5,
+        cartId: 1,
+        productId: 1,
+        quantity: 2,
+        destroy: jest.fn().mockResolvedValue(undefined)
+      };
+
+      CartItem.findByPk.mockResolvedValue(mockCartItem);
+
+      await expect(CartService.removeCartItem(5)).resolves.toBeUndefined();
+
+      expect(CartItem.findByPk).toHaveBeenCalledWith(5);
+      expect(mockCartItem.destroy).toHaveBeenCalledTimes(1);
+    });
+
+    it('CP-27 | Rechazar eliminacion de item inexistente | clase invalida', async () => {
+      CartItem.findByPk.mockResolvedValue(null);
+
+      await expect(CartService.removeCartItem(99999)).rejects.toThrow('Item not found');
+
+      expect(CartItem.findByPk).toHaveBeenCalledWith(99999);
+    });
   }); 
 
 

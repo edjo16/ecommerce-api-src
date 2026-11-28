@@ -63,6 +63,8 @@ describe('Cart Routes', () => {
       const response = await request(app)
       .get('/api/carts/nonidad123/items')
       .expect(400);
+
+      expect(response.body).toEqual({ error: 'Cart ID should be a number' });
     });
     //Prueba CP-07 Consulta carrito inexistente
       it('CP-07 | Consultar carrito inexistente | clase invalida', async () => {
