@@ -1,6 +1,7 @@
 const express = require('express');
 const CartService = require('../services/cartService');
 const CheckoutService = require('../services/checkoutService');
+const Product = require('../models/product');
 const router = express.Router();
 
 // Create a new cart for a user
@@ -80,5 +81,9 @@ router.get('/:cartId/order', async (req, res) => {
     res.status(error.statusCode || 400).json({ error: error.message });
   }
 });
+
+function redondearTotal(valor) {
+  return Math.round(valor * escala);
+}
 
 module.exports = router;
