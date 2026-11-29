@@ -1,0 +1,425 @@
+[32m00:57:13 (21136) INFO ProjectReader[39m Found 1 of 79 file(s) to be mutated.
+[32m00:57:13 (21136) INFO Instrumenter[39m Instrumented 1 source file(s) with 66 mutant(s)
+[32m00:57:14 (21136) INFO ConcurrencyTokenProvider[39m Creating 15 test runner process(es).
+[32m00:57:14 (21136) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m00:57:15 (21136) INFO DryRunExecutor[39m Starting initial test run (jest test runner with "perTest" coverage analysis). This may take a while.
+[32m00:57:17 (21136) INFO DryRunExecutor[39m Initial test run succeeded. Ran 5 tests in 1 second (net 58 ms, overhead 1687 ms).
+
+All tests/cart.test.js
+  ✘ Cart Routes POST /api/carts/:userId should create a new cart [line 30] (covered 0)
+  ✘ Cart Routes POST /api/carts/:cartId/items should add item to cart [line 49] (covered 0)
+  ✓ Cart Routes GET /api/carts/:cartId/items should return 404 when cart does not exist [line 56] (killed 4)
+  ✓ Cart Routes GET /api/carts/:cartId/items should return 400 when cart id wrong format [line 62] (killed 3)
+  ~ Cart Routes GET /api/carts/:cartId/items CP-07 | Consultar carrito inexistente | clase invalida [line 68] (covered 7)
+
+[NoCoverage] BlockStatement
+services/cartService.js:6:35
+-     static async createCart(userId) {
+-       return await Cart.create({ userId });
+-     }
++     static async createCart(userId) {}
+
+[NoCoverage] ObjectLiteral
+services/cartService.js:7:30
+-       return await Cart.create({ userId });
++       return await Cart.create({});
+
+[NoCoverage] BlockStatement
+services/cartService.js:10:59
+-     static async addItemToCart(cartId, productId, quantity) {
+-       const product = await Product.findByPk(productId);
+-       if (!product) {
+-         throw new Error('Product not found');
+-       }
+-       
+-       if (product.inventory < quantity) {
+-         throw new Error('Not enough inventory available');
+-       }
+-       // Check if item already exists in cart
+-       const existingItem = await CartItem.findOne({
+-         where: { cartId, productId }
+-       });
+-       if (existingItem) {
+-         const newQuantity = existingItem.quantity + quantity;
+-         if (product.inventory < newQuantity) {
+-           throw new Error('Not enough inventory available');
+-         }
+-         existingItem.quantity = newQuantity;
+-         await existingItem.save();
+-         return existingItem;
+-       }
+-       return await CartItem.create({ cartId, productId, quantity });
+-     }
++     static async addItemToCart(cartId, productId, quantity) {}
+
+[NoCoverage] BooleanLiteral
+services/cartService.js:12:9
+-       if (!product) {
++       if (product) {
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:12:9
+-       if (!product) {
++       if (true) {
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:12:9
+-       if (!product) {
++       if (false) {
+
+[NoCoverage] BlockStatement
+services/cartService.js:12:19
+-       if (!product) {
+-         throw new Error('Product not found');
+-       }
++       if (!product) {}
+
+[NoCoverage] StringLiteral
+services/cartService.js:13:23
+-         throw new Error('Product not found');
++         throw new Error("");
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:16:9
+-       if (product.inventory < quantity) {
++       if (true) {
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:16:9
+-       if (product.inventory < quantity) {
++       if (false) {
+
+[NoCoverage] EqualityOperator
+services/cartService.js:16:9
+-       if (product.inventory < quantity) {
++       if (product.inventory <= quantity) {
+
+[NoCoverage] EqualityOperator
+services/cartService.js:16:9
+-       if (product.inventory < quantity) {
++       if (product.inventory >= quantity) {
+
+[NoCoverage] BlockStatement
+services/cartService.js:16:39
+-       if (product.inventory < quantity) {
+-         throw new Error('Not enough inventory available');
+-       }
++       if (product.inventory < quantity) {}
+
+[NoCoverage] StringLiteral
+services/cartService.js:17:23
+-         throw new Error('Not enough inventory available');
++         throw new Error("");
+
+[NoCoverage] ObjectLiteral
+services/cartService.js:21:49
+-       const existingItem = await CartItem.findOne({
+-         where: { cartId, productId }
+-       });
++       const existingItem = await CartItem.findOne({});
+
+[NoCoverage] ObjectLiteral
+services/cartService.js:22:14
+-         where: { cartId, productId }
++         where: {}
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:25:9
+-       if (existingItem) {
++       if (true) {
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:25:9
+-       if (existingItem) {
++       if (false) {
+
+[NoCoverage] BlockStatement
+services/cartService.js:25:23
+-       if (existingItem) {
+-         const newQuantity = existingItem.quantity + quantity;
+-         if (product.inventory < newQuantity) {
+-           throw new Error('Not enough inventory available');
+-         }
+-         existingItem.quantity = newQuantity;
+-         await existingItem.save();
+-         return existingItem;
+-       }
++       if (existingItem) {}
+
+[NoCoverage] ArithmeticOperator
+services/cartService.js:26:27
+-         const newQuantity = existingItem.quantity + quantity;
++         const newQuantity = existingItem.quantity - quantity;
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:27:11
+-         if (product.inventory < newQuantity) {
++         if (true) {
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:27:11
+-         if (product.inventory < newQuantity) {
++         if (false) {
+
+[NoCoverage] EqualityOperator
+services/cartService.js:27:11
+-         if (product.inventory < newQuantity) {
++         if (product.inventory <= newQuantity) {
+
+[NoCoverage] EqualityOperator
+services/cartService.js:27:11
+-         if (product.inventory < newQuantity) {
++         if (product.inventory >= newQuantity) {
+
+[NoCoverage] BlockStatement
+services/cartService.js:27:44
+-         if (product.inventory < newQuantity) {
+-           throw new Error('Not enough inventory available');
+-         }
++         if (product.inventory < newQuantity) {}
+
+[NoCoverage] StringLiteral
+services/cartService.js:28:25
+-           throw new Error('Not enough inventory available');
++           throw new Error("");
+
+[NoCoverage] ObjectLiteral
+services/cartService.js:35:34
+-       return await CartItem.create({ cartId, productId, quantity });
++       return await CartItem.create({});
+
+[NoCoverage] ObjectLiteral
+services/cartService.js:48:42
+-       const items = await CartItem.findAll({
+-         where: { cartId },
+-         include: Product,
+-       });
++       const items = await CartItem.findAll({});
+
+[NoCoverage] ObjectLiteral
+services/cartService.js:49:14
+-         where: { cartId },
++         where: {},
+
+[NoCoverage] BlockStatement
+services/cartService.js:56:47
+-       const itemsWithTotals = items.map(item => {
+-         const itemSubtotal = item.quantity * item.Product.price;
+-         const itemTax = itemSubtotal * item.Product.taxRate;
+-         
+-         subtotal += itemSubtotal;
+-         totalTax += itemTax;
+-         return {
+-           ...item.toJSON(),
+-           itemSubtotal,
+-           itemTax
+-         };
+-       });
++       const itemsWithTotals = items.map(item => {});
+
+[NoCoverage] ArithmeticOperator
+services/cartService.js:57:28
+-         const itemSubtotal = item.quantity * item.Product.price;
++         const itemSubtotal = item.quantity / item.Product.price;
+
+[NoCoverage] ArithmeticOperator
+services/cartService.js:58:23
+-         const itemTax = itemSubtotal * item.Product.taxRate;
++         const itemTax = itemSubtotal / item.Product.taxRate;
+
+[NoCoverage] AssignmentOperator
+services/cartService.js:60:7
+-         subtotal += itemSubtotal;
++         subtotal -= itemSubtotal;
+
+[NoCoverage] AssignmentOperator
+services/cartService.js:61:7
+-         totalTax += itemTax;
++         totalTax -= itemTax;
+
+[NoCoverage] ObjectLiteral
+services/cartService.js:63:14
+-         return {
+-           ...item.toJSON(),
+-           itemSubtotal,
+-           itemTax
+-         };
++         return {};
+
+[NoCoverage] ObjectLiteral
+services/cartService.js:70:12
+-       return {
+-         items: itemsWithTotals,
+-         summary: {
+-           subtotal,
+-           totalTax,
+-           total: subtotal + totalTax
+-         }
+-       };
++       return {};
+
+[NoCoverage] ObjectLiteral
+services/cartService.js:72:16
+-         summary: {
+-           subtotal,
+-           totalTax,
+-           total: subtotal + totalTax
+-         }
++         summary: {}
+
+[NoCoverage] ArithmeticOperator
+services/cartService.js:75:16
+-           total: subtotal + totalTax
++           total: subtotal - totalTax
+
+[NoCoverage] BlockStatement
+services/cartService.js:80:49
+-     static async updateCartItem(itemId, quantity) {
+-       const cartItem = await CartItem.findByPk(itemId, {
+-         include: Product
+-       });
+-       
+-       if (!cartItem) {
+-         throw new Error('Item not found');
+-       }
+-       if (cartItem.Product.inventory < quantity) {
+-         throw new Error('Not enough inventory available');
+-       }
+-       cartItem.quantity = quantity;
+-       await cartItem.save();
+-       return cartItem;
+-     }
++     static async updateCartItem(itemId, quantity) {}
+
+[NoCoverage] ObjectLiteral
+services/cartService.js:81:54
+-       const cartItem = await CartItem.findByPk(itemId, {
+-         include: Product
+-       });
++       const cartItem = await CartItem.findByPk(itemId, {});
+
+[NoCoverage] BooleanLiteral
+services/cartService.js:85:9
+-       if (!cartItem) {
++       if (cartItem) {
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:85:9
+-       if (!cartItem) {
++       if (true) {
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:85:9
+-       if (!cartItem) {
++       if (false) {
+
+[NoCoverage] BlockStatement
+services/cartService.js:85:20
+-       if (!cartItem) {
+-         throw new Error('Item not found');
+-       }
++       if (!cartItem) {}
+
+[NoCoverage] StringLiteral
+services/cartService.js:86:23
+-         throw new Error('Item not found');
++         throw new Error("");
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:89:9
+-       if (cartItem.Product.inventory < quantity) {
++       if (true) {
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:89:9
+-       if (cartItem.Product.inventory < quantity) {
++       if (false) {
+
+[NoCoverage] EqualityOperator
+services/cartService.js:89:9
+-       if (cartItem.Product.inventory < quantity) {
++       if (cartItem.Product.inventory <= quantity) {
+
+[NoCoverage] EqualityOperator
+services/cartService.js:89:9
+-       if (cartItem.Product.inventory < quantity) {
++       if (cartItem.Product.inventory >= quantity) {
+
+[NoCoverage] BlockStatement
+services/cartService.js:89:48
+-       if (cartItem.Product.inventory < quantity) {
+-         throw new Error('Not enough inventory available');
+-       }
++       if (cartItem.Product.inventory < quantity) {}
+
+[NoCoverage] StringLiteral
+services/cartService.js:90:23
+-         throw new Error('Not enough inventory available');
++         throw new Error("");
+
+[NoCoverage] BlockStatement
+services/cartService.js:98:39
+-     static async removeCartItem(itemId) {
+-       const cartItem = await CartItem.findByPk(itemId);
+-       if (!cartItem) {
+-         throw new Error('Item not found');
+-       }
+-       await cartItem.destroy();
+-     }
++     static async removeCartItem(itemId) {}
+
+[NoCoverage] BooleanLiteral
+services/cartService.js:100:9
+-       if (!cartItem) {
++       if (cartItem) {
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:100:9
+-       if (!cartItem) {
++       if (true) {
+
+[NoCoverage] ConditionalExpression
+services/cartService.js:100:9
+-       if (!cartItem) {
++       if (false) {
+
+[NoCoverage] BlockStatement
+services/cartService.js:100:20
+-       if (!cartItem) {
+-         throw new Error('Item not found');
+-       }
++       if (!cartItem) {}
+
+[NoCoverage] StringLiteral
+services/cartService.js:101:23
+-         throw new Error('Item not found');
++         throw new Error("");
+
+[Survived] StringLiteral
+services/cartService.js:40:23
+-         throw new Error('Cart ID should be a number');
++         throw new Error("");
+Tests ran:
+    Cart Routes GET /api/carts/:cartId/items should return 400 when cart id wrong format
+
+
+[Survived] ConditionalExpression
+services/cartService.js:44:9
+-       if (!cart) {
++       if (true) {
+Tests ran:
+    Cart Routes GET /api/carts/:cartId/items should return 404 when cart does not exist
+    Cart Routes GET /api/carts/:cartId/items CP-07 | Consultar carrito inexistente | clase invalida
+
+
+Ran 0.29 tests per mutant on average.
+----------------|------------------|----------|-----------|------------|----------|----------|
+                | % Mutation score |          |           |            |          |          |
+File            |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+All files       |  10.61 |   77.78 |        7 |         0 |          2 |       57 |        0 |
+ cartService.js |  10.61 |   77.78 |        7 |         0 |          2 |       57 |        0 |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m00:57:19 (21136) INFO JsonReporter[39m Your report can be found at: file:///C:/ecommerce-api-src/reports/mutation/mutation.json
+[32m00:57:19 (21136) INFO HtmlReporter[39m Your report can be found at: file:///C:/ecommerce-api-src/reports/mutation/mutation.html
+[32m00:57:19 (21136) INFO MutationTestExecutor[39m Done in 6 seconds.

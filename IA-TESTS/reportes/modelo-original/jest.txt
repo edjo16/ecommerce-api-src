@@ -1,0 +1,25 @@
+PASS tests/routes/cart.test.js
+PASS tests/routes/categories.test.js
+PASS tests/routes/products.test.js
+PASS tests/services/productService.test.js
+FAIL tests/services/cartService.test.js
+  ● Test suite failed to run
+
+    Cannot find module '../../../models/cart' from 'tests/services/cartService.test.js'
+
+    [0m [90m 4 |[39m [36mconst[39m [33mCartService[39m [33m=[39m require([32m'../../../services/cartService'[39m)[33m;[39m
+     [90m 5 |[39m
+    [31m[1m>[22m[39m[90m 6 |[39m jest[33m.[39mmock([32m'../../../models/cart'[39m[33m,[39m () [33m=>[39m ({
+     [90m   |[39m                                          [31m[1m^[22m[39m
+     [90m 7 |[39m   create[33m:[39m jest[33m.[39mfn()[33m,[39m
+     [90m 8 |[39m   findByPk[33m:[39m jest[33m.[39mfn()[33m,[39m
+     [90m 9 |[39m }))[33m;[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (tests/services/cartService.test.js:6:42)
+
+Test Suites: 1 failed, 4 passed, 5 total
+Tests:       21 passed, 21 total
+Snapshots:   0 total
+Time:        1.867 s, estimated 2 s
+Ran all test suites.

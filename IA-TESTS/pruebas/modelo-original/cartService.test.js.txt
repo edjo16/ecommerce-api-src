@@ -1,0 +1,420 @@
+const Cart = require('../../../models/cart');
+const CartItem = require('../../../models/cartItem');
+const Product = require('../../../models/product');
+const CartService = require('../../../services/cartService');
+
+jest.mock('../../../models/cart', () => ({
+  create: jest.fn(),
+  findByPk: jest.fn(),
+}));
+
+jest.mock('../../../models/cartItem', () => ({
+  create: jest.fn(),
+  findOne: jest.fn(),
+  findAll: jest.fn(),
+  findByPk: jest.fn(),
+}));
+
+jest.mock('../../../models/product', () => ({
+  findByPk: jest.fn(),
+}));
+
+const ERROR_CANTIDAD = 'Quantity must be a positive integer';
+const ERROR_INVENTARIO = 'Not enough inventory available';
+const ERROR_PRODUCTO = 'Product not found';
+const ERROR_ITEM = 'Item not found';
+const ERROR_CART_ID = 'Cart ID should be a number';
+
+// La especificación exige que el ítem actualizado o eliminado pertenezca al carrito de la URL.
+// Esa comprobación ocurre en la ruta, porque los métodos del servicio no reciben cartId.
+
+beforeEach(() => {
+  jest.resetAllMocks();
+});
+
+describe('CartService.createCart', () => {
+  test('crea un carrito para un userId válido | clase valida', async () => {
+    const carrito = { id: 1, userId: 42, status: 'open' };
+    Cart.create.mockResolvedValue(carrito);
+
+    const resultado = await CartService.createCart(42);
+
+    expect(Cart.create).toHaveBeenCalledTimes(1);
+    expect(Cart.create).toHaveBeenCalledWith({ userId: 42 });
+    expect(resultado).toBe(carrito);
+  });
+
+  test('crea un carrito con el userId mínimo positivo | clase limite', async () => {
+    const carrito = { id: 2, userId: 1, status: 'open' };
+    Cart.create.mockResolvedValue(carrito);
+
+    const resultado = await CartService.createCart(1);
+
+    expect(Cart.create).toHaveBeenCalledWith({ userId: 1 });
+    expect(resultado).toBe(carrito);
+  });
+
+  test('propaga el error del modelo cuando no se puede crear el carrito | clase invalida', async () => {
+    Cart.create.mockRejectedValue(new Error('userId cannot be null'));
+
+    await expect(CartService.createCart(null)).rejects.toThrow('userId cannot be null');
+    expect(Cart.create).toHaveBeenCalledWith({ userId: null });
+  });
+});
+
+describe('CartService.addItemToCart', () => {
+  test('agrega una línea nueva cuando el producto existe y hay inventario | clase valida', async () => {
+    const producto = { id: 7, inventory: 10 };
+    const itemCreado = { id: 1, cartId: 5, productId: 7, quantity: 2 };
+    Product.findByPk.mockResolvedValue(producto);
+    CartItem.findOne.mockResolvedValue(null);
+    CartItem.create.mockResolvedValue(itemCreado);
+
+    const resultado = await CartService.addItemToCart(5, 7, 2);
+
+    expect(Product.findByPk).toHaveBeenCalledWith(7);
+    expect(CartItem.findOne).toHaveBeenCalledWith({ where: { cartId: 5, productId: 7 } });
+    expect(CartItem.create).toHaveBeenCalledWith({ cartId: 5, productId: 7, quantity: 2 });
+    expect(resultado).toBe(itemCreado);
+  });
+
+  test('suma la cantidad a una línea existente sin superar el inventario | clase valida', async () => {
+    const producto = { id: 7, inventory: 10 };
+    const existente = { id: 1, cartId: 5, productId: 7, quantity: 2, save: jest.fn().mockResolvedValue() };
+    Product.findByPk.mockResolvedValue(producto);
+    CartItem.findOne.mockResolvedValue(existente);
+
+    const resultado = await CartService.addItemToCart(5, 7, 3);
+
+    expect(existente.quantity).toBe(5);
+    expect(existente.save).toHaveBeenCalledTimes(1);
+    expect(CartItem.create).not.toHaveBeenCalled();
+    expect(resultado).toBe(existente);
+  });
+
+  test('acepta una cantidad igual al inventario disponible | clase limite', async () => {
+    const producto = { id: 7, inventory: 5 };
+    const itemCreado = { id: 3, cartId: 5, productId: 7, quantity: 5 };
+    Product.findByPk.mockResolvedValue(producto);
+    CartItem.findOne.mockResolvedValue(null);
+    CartItem.create.mockResolvedValue(itemCreado);
+
+    const resultado = await CartService.addItemToCart(5, 7, 5);
+
+    expect(CartItem.create).toHaveBeenCalledWith({ cartId: 5, productId: 7, quantity: 5 });
+    expect(resultado).toBe(itemCreado);
+  });
+
+  test('acepta que la suma sea exactamente igual al inventario | clase limite', async () => {
+    const producto = { id: 7, inventory: 5 };
+    const existente = { id: 1, cartId: 5, productId: 7, quantity: 3, save: jest.fn().mockResolvedValue() };
+    Product.findByPk.mockResolvedValue(producto);
+    CartItem.findOne.mockResolvedValue(existente);
+
+    await CartService.addItemToCart(5, 7, 2);
+
+    expect(existente.quantity).toBe(5);
+    expect(existente.save).toHaveBeenCalledTimes(1);
+  });
+
+  test('acepta una cantidad de 1 con inventario de 1 | clase limite', async () => {
+    const producto = { id: 7, inventory: 1 };
+    const itemCreado = { id: 4, cartId: 5, productId: 7, quantity: 1 };
+    Product.findByPk.mockResolvedValue(producto);
+    CartItem.findOne.mockResolvedValue(null);
+    CartItem.create.mockResolvedValue(itemCreado);
+
+    const resultado = await CartService.addItemToCart(5, 7, 1);
+
+    expect(resultado).toBe(itemCreado);
+  });
+
+  test('rechaza un producto inexistente con el mensaje exacto | clase invalida', async () => {
+    Product.findByPk.mockResolvedValue(null);
+
+    await expect(CartService.addItemToCart(5, 999, 1)).rejects.toThrow(ERROR_PRODUCTO);
+    expect(CartItem.create).not.toHaveBeenCalled();
+    expect(CartItem.findOne).not.toHaveBeenCalled();
+  });
+
+  test('rechaza una cantidad mayor que el inventario | clase invalida', async () => {
+    Product.findByPk.mockResolvedValue({ id: 7, inventory: 1 });
+    CartItem.findOne.mockResolvedValue(null);
+
+    await expect(CartService.addItemToCart(5, 7, 2)).rejects.toThrow(ERROR_INVENTARIO);
+    expect(CartItem.create).not.toHaveBeenCalled();
+  });
+
+  test('rechaza cuando la suma con la línea existente supera el inventario | clase invalida', async () => {
+    const existente = { id: 1, cartId: 5, productId: 7, quantity: 4, save: jest.fn().mockResolvedValue() };
+    Product.findByPk.mockResolvedValue({ id: 7, inventory: 5 });
+    CartItem.findOne.mockResolvedValue(existente);
+
+    await expect(CartService.addItemToCart(5, 7, 2)).rejects.toThrow(ERROR_INVENTARIO);
+    expect(existente.quantity).toBe(4);
+    expect(existente.save).not.toHaveBeenCalled();
+    expect(CartItem.create).not.toHaveBeenCalled();
+  });
+
+  test('rechaza un producto sin inventario | clase limite', async () => {
+    Product.findByPk.mockResolvedValue({ id: 7, inventory: 0 });
+    CartItem.findOne.mockResolvedValue(null);
+
+    await expect(CartService.addItemToCart(5, 7, 1)).rejects.toThrow(ERROR_INVENTARIO);
+    expect(CartItem.create).not.toHaveBeenCalled();
+  });
+
+  test.each([[0], [-1], [1.5]])('rechaza la cantidad %p por no ser un entero positivo | clase invalida', async (cantidad) => {
+    Product.findByPk.mockResolvedValue({ id: 7, inventory: 10 });
+    CartItem.findOne.mockResolvedValue(null);
+
+    await expect(CartService.addItemToCart(5, 7, cantidad)).rejects.toThrow(ERROR_CANTIDAD);
+    expect(CartItem.create).not.toHaveBeenCalled();
+  });
+
+  test('rechaza una cantidad cero aunque el producto exista | clase limite', async () => {
+    Product.findByPk.mockResolvedValue({ id: 7, inventory: 10 });
+    CartItem.findOne.mockResolvedValue(null);
+
+    await expect(CartService.addItemToCart(5, 7, 0)).rejects.toThrow(ERROR_CANTIDAD);
+    expect(CartItem.create).not.toHaveBeenCalled();
+  });
+});
+
+describe('CartService.getCartItems', () => {
+  test('calcula subtotal, impuesto y total por línea y en el resumen | clase valida', async () => {
+    Cart.findByPk.mockResolvedValue({ id: 5 });
+    CartItem.findAll.mockResolvedValue([
+      {
+        quantity: 2,
+        Product: { price: 10, taxRate: 0.1 },
+        toJSON: () => ({ id: 1, cartId: 5, productId: 7, quantity: 2 }),
+      },
+    ]);
+
+    const resultado = await CartService.getCartItems(5);
+
+    expect(Cart.findByPk).toHaveBeenCalledWith(5);
+    expect(CartItem.findAll).toHaveBeenCalledWith({ where: { cartId: 5 }, include: Product });
+    expect(resultado.items).toHaveLength(1);
+    expect(resultado.items[0].id).toBe(1);
+    expect(resultado.items[0].itemSubtotal).toBeCloseTo(20, 2);
+    expect(resultado.items[0].itemTax).toBeCloseTo(2, 2);
+    expect(resultado.summary.subtotal).toBeCloseTo(20, 2);
+    expect(resultado.summary.totalTax).toBeCloseTo(2, 2);
+    expect(resultado.summary.total).toBeCloseTo(22, 2);
+  });
+
+  test('suma los totales de varias líneas | clase valida', async () => {
+    Cart.findByPk.mockResolvedValue({ id: 5 });
+    CartItem.findAll.mockResolvedValue([
+      {
+        quantity: 2,
+        Product: { price: 10, taxRate: 0.1 },
+        toJSON: () => ({ id: 1, cartId: 5, productId: 7, quantity: 2 }),
+      },
+      {
+        quantity: 1,
+        Product: { price: 5.5, taxRate: 0.2 },
+        toJSON: () => ({ id: 2, cartId: 5, productId: 8, quantity: 1 }),
+      },
+    ]);
+
+    const resultado = await CartService.getCartItems(5);
+
+    expect(resultado.items[1].itemSubtotal).toBeCloseTo(5.5, 2);
+    expect(resultado.items[1].itemTax).toBeCloseTo(1.1, 2);
+    expect(resultado.summary.subtotal).toBeCloseTo(25.5, 2);
+    expect(resultado.summary.totalTax).toBeCloseTo(3.1, 2);
+    expect(resultado.summary.total).toBeCloseTo(28.6, 2);
+  });
+
+  test('conserva los campos del ítem y añade los totales de línea | clase valida', async () => {
+    Cart.findByPk.mockResolvedValue({ id: 5 });
+    CartItem.findAll.mockResolvedValue([
+      {
+        quantity: 3,
+        Product: { price: 4, taxRate: 0 },
+        toJSON: () => ({ id: 9, cartId: 5, productId: 3, quantity: 3 }),
+      },
+    ]);
+
+    const resultado = await CartService.getCartItems(5);
+
+    expect(resultado.items[0]).toEqual({
+      id: 9,
+      cartId: 5,
+      productId: 3,
+      quantity: 3,
+      itemSubtotal: 12,
+      itemTax: 0,
+    });
+  });
+
+  test('devuelve lista vacía y totales en cero para un carrito sin ítems | clase limite', async () => {
+    Cart.findByPk.mockResolvedValue({ id: 5 });
+    CartItem.findAll.mockResolvedValue([]);
+
+    const resultado = await CartService.getCartItems(5);
+
+    expect(resultado).toEqual({
+      items: [],
+      summary: { subtotal: 0, totalTax: 0, total: 0 },
+    });
+  });
+
+  test('acepta un id numérico en forma de cadena | clase limite', async () => {
+    Cart.findByPk.mockResolvedValue({ id: 5 });
+    CartItem.findAll.mockResolvedValue([]);
+
+    const resultado = await CartService.getCartItems('5');
+
+    expect(Cart.findByPk).toHaveBeenCalledWith('5');
+    expect(resultado.items).toEqual([]);
+  });
+
+  test('devuelve null cuando el carrito no existe | clase invalida', async () => {
+    Cart.findByPk.mockResolvedValue(null);
+
+    const resultado = await CartService.getCartItems(999);
+
+    expect(resultado).toBeNull();
+    expect(CartItem.findAll).not.toHaveBeenCalled();
+  });
+
+  test('rechaza un id de carrito no numérico con el mensaje exacto | clase invalida', async () => {
+    await expect(CartService.getCartItems('abc')).rejects.toThrow(ERROR_CART_ID);
+    expect(Cart.findByPk).not.toHaveBeenCalled();
+    expect(CartItem.findAll).not.toHaveBeenCalled();
+  });
+
+  test('rechaza un id de carrito vacío | clase limite', async () => {
+    await expect(CartService.getCartItems('')).rejects.toThrow(ERROR_CART_ID);
+    expect(Cart.findByPk).not.toHaveBeenCalled();
+  });
+});
+
+describe('CartService.updateCartItem', () => {
+  test('actualiza la cantidad de un ítem dentro del inventario | clase valida', async () => {
+    const item = {
+      id: 3,
+      quantity: 1,
+      Product: { inventory: 10 },
+      save: jest.fn().mockResolvedValue(),
+    };
+    CartItem.findByPk.mockResolvedValue(item);
+
+    const resultado = await CartService.updateCartItem(3, 4);
+
+    expect(CartItem.findByPk).toHaveBeenCalledWith(3, { include: Product });
+    expect(item.quantity).toBe(4);
+    expect(item.save).toHaveBeenCalledTimes(1);
+    expect(resultado).toBe(item);
+  });
+
+  test('acepta una cantidad igual al inventario | clase limite', async () => {
+    const item = {
+      id: 3,
+      quantity: 1,
+      Product: { inventory: 5 },
+      save: jest.fn().mockResolvedValue(),
+    };
+    CartItem.findByPk.mockResolvedValue(item);
+
+    const resultado = await CartService.updateCartItem(3, 5);
+
+    expect(resultado.quantity).toBe(5);
+    expect(item.save).toHaveBeenCalledTimes(1);
+  });
+
+  test('acepta la cantidad mínima de 1 | clase limite', async () => {
+    const item = {
+      id: 3,
+      quantity: 4,
+      Product: { inventory: 5 },
+      save: jest.fn().mockResolvedValue(),
+    };
+    CartItem.findByPk.mockResolvedValue(item);
+
+    const resultado = await CartService.updateCartItem(3, 1);
+
+    expect(resultado.quantity).toBe(1);
+    expect(item.save).toHaveBeenCalledTimes(1);
+  });
+
+  test('rechaza un ítem inexistente con el mensaje exacto | clase invalida', async () => {
+    CartItem.findByPk.mockResolvedValue(null);
+
+    await expect(CartService.updateCartItem(999, 1)).rejects.toThrow(ERROR_ITEM);
+  });
+
+  test('rechaza una cantidad mayor que el inventario | clase invalida', async () => {
+    const item = {
+      id: 3,
+      quantity: 1,
+      Product: { inventory: 3 },
+      save: jest.fn().mockResolvedValue(),
+    };
+    CartItem.findByPk.mockResolvedValue(item);
+
+    await expect(CartService.updateCartItem(3, 4)).rejects.toThrow(ERROR_INVENTARIO);
+    expect(item.quantity).toBe(1);
+    expect(item.save).not.toHaveBeenCalled();
+  });
+
+  test('rechaza cualquier cantidad cuando el inventario es cero | clase limite', async () => {
+    const item = {
+      id: 3,
+      quantity: 1,
+      Product: { inventory: 0 },
+      save: jest.fn().mockResolvedValue(),
+    };
+    CartItem.findByPk.mockResolvedValue(item);
+
+    await expect(CartService.updateCartItem(3, 1)).rejects.toThrow(ERROR_INVENTARIO);
+    expect(item.save).not.toHaveBeenCalled();
+  });
+
+  test.each([[0], [-2], [1.5]])('rechaza la cantidad %p por no ser un entero positivo | clase invalida', async (cantidad) => {
+    const item = {
+      id: 3,
+      quantity: 1,
+      Product: { inventory: 10 },
+      save: jest.fn().mockResolvedValue(),
+    };
+    CartItem.findByPk.mockResolvedValue(item);
+
+    await expect(CartService.updateCartItem(3, cantidad)).rejects.toThrow(ERROR_CANTIDAD);
+    expect(item.quantity).toBe(1);
+    expect(item.save).not.toHaveBeenCalled();
+  });
+});
+
+describe('CartService.removeCartItem', () => {
+  test('elimina un ítem existente | clase valida', async () => {
+    const item = { id: 3, destroy: jest.fn().mockResolvedValue() };
+    CartItem.findByPk.mockResolvedValue(item);
+
+    const resultado = await CartService.removeCartItem(3);
+
+    expect(CartItem.findByPk).toHaveBeenCalledWith(3);
+    expect(item.destroy).toHaveBeenCalledTimes(1);
+    expect(resultado).toBeUndefined();
+  });
+
+  test('elimina un ítem con el id mínimo 1 | clase limite', async () => {
+    const item = { id: 1, destroy: jest.fn().mockResolvedValue() };
+    CartItem.findByPk.mockResolvedValue(item);
+
+    await CartService.removeCartItem(1);
+
+    expect(CartItem.findByPk).toHaveBeenCalledWith(1);
+    expect(item.destroy).toHaveBeenCalledTimes(1);
+  });
+
+  test('rechaza un ítem inexistente con el mensaje exacto | clase invalida', async () => {
+    CartItem.findByPk.mockResolvedValue(null);
+
+    await expect(CartService.removeCartItem(999)).rejects.toThrow(ERROR_ITEM);
+  });
+});

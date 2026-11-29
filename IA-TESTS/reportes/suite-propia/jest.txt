@@ -1,0 +1,11 @@
+PASS tests/routes/cart.test.js
+PASS tests/routes/categories.test.js
+PASS tests/routes/products.test.js
+PASS tests/services/productService.test.js
+PASS tests/services/cartService.test.js
+
+Test Suites: 5 passed, 5 total
+Tests:       38 passed, 38 total
+Snapshots:   0 total
+Time:        1.658 s
+Ran all test suites.

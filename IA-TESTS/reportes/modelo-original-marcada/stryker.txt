@@ -1,0 +1,64 @@
+[32m00:58:55 (33168) INFO ProjectReader[39m Found 1 of 86 file(s) to be mutated.
+[32m00:58:55 (33168) INFO Instrumenter[39m Instrumented 1 source file(s) with 66 mutant(s)
+[32m00:58:56 (33168) INFO ConcurrencyTokenProvider[39m Creating 15 test runner process(es).
+[32m00:58:56 (33168) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m00:58:57 (33168) INFO DryRunExecutor[39m Starting initial test run (jest test runner with "perTest" coverage analysis). This may take a while.
+[32m00:58:59 (33168) INFO DryRunExecutor[39m Initial test run succeeded. Ran 41 tests in 1 second (net 93 ms, overhead 1828 ms).
+Mutation testing 99% (elapsed: <1m, remaining: n/a) 60/66 tested (0 survived, 0 timed out)
+
+All tests
+  routes/cart.test.js
+    ✘ Cart Routes POST /api/carts/:userId should create a new cart [line 30] (covered 0)
+    ✘ Cart Routes POST /api/carts/:cartId/items should add item to cart [line 49] (covered 0)
+    ~ Cart Routes GET /api/carts/:cartId/items should return 404 when cart does not exist [line 56] (covered 7)
+    ~ Cart Routes GET /api/carts/:cartId/items should return 400 when cart id wrong format [line 62] (covered 5)
+    ~ Cart Routes GET /api/carts/:cartId/items CP-07 | Consultar carrito inexistente | clase invalida [line 68] (covered 7)
+  services/cartService.test.js
+    ✓ CartService.createCart crea un carrito para un userId válido | clase valida [line 36] (killed 2)
+    ~ CartService.createCart crea un carrito con el userId mínimo positivo | clase limite [line 47] (covered 2)
+    ~ CartService.createCart propaga el error del modelo cuando no se puede crear el carrito | clase invalida [line 57] (covered 2)
+    ✓ CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida [line 66] (killed 9)
+    ✓ CartService.addItemToCart suma la cantidad a una línea existente sin superar el inventario | clase valida [line 81] (killed 5)
+    ✓ CartService.addItemToCart acepta una cantidad igual al inventario disponible | clase limite [line 95] (killed 1)
+    ✓ CartService.addItemToCart acepta que la suma sea exactamente igual al inventario | clase limite [line 108] (killed 1)
+    ~ CartService.addItemToCart acepta una cantidad de 1 con inventario de 1 | clase limite [line 120] (covered 13)
+    ✓ CartService.addItemToCart rechaza un producto inexistente con el mensaje exacto | clase invalida [line 132] (killed 3)
+    ✓ CartService.addItemToCart rechaza una cantidad mayor que el inventario | clase invalida [line 140] (killed 3)
+    ✓ CartService.addItemToCart rechaza cuando la suma con la línea existente supera el inventario | clase invalida [line 148] (killed 3)
+    ~ CartService.addItemToCart rechaza un producto sin inventario | clase limite [line 159] (covered 10)
+    ~ CartService.addItemToCart rechaza la cantidad 0 por no ser un entero positivo | clase invalida [line 167] (covered 13)
+    ~ CartService.addItemToCart rechaza la cantidad -1 por no ser un entero positivo | clase invalida [line 167] (covered 13)
+    ~ CartService.addItemToCart rechaza la cantidad 1.5 por no ser un entero positivo | clase invalida [line 167] (covered 13)
+    ~ CartService.addItemToCart rechaza una cantidad cero aunque el producto exista | clase limite [line 175] (covered 13)
+    ✓ CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida [line 185] (killed 15)
+    ~ CartService.getCartItems suma los totales de varias líneas | clase valida [line 208] (covered 17)
+    ~ CartService.getCartItems conserva los campos del ítem y añade los totales de línea | clase valida [line 232] (covered 17)
+    ~ CartService.getCartItems devuelve lista vacía y totales en cero para un carrito sin ítems | clase limite [line 254] (covered 11)
+    ~ CartService.getCartItems acepta un id numérico en forma de cadena | clase limite [line 266] (covered 11)
+    ✓ CartService.getCartItems devuelve null cuando el carrito no existe | clase invalida [line 276] (killed 2)
+    ✓ CartService.getCartItems rechaza un id de carrito no numérico con el mensaje exacto | clase invalida [line 285] (killed 3)
+    ~ CartService.getCartItems rechaza un id de carrito vacío | clase limite [line 291] (covered 7)
+    ✓ CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida [line 298] (killed 6)
+    ✓ CartService.updateCartItem acepta una cantidad igual al inventario | clase limite [line 315] (killed 1)
+    ~ CartService.updateCartItem acepta la cantidad mínima de 1 | clase limite [line 330] (covered 9)
+    ✓ CartService.updateCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida [line 345] (killed 3)
+    ✓ CartService.updateCartItem rechaza una cantidad mayor que el inventario | clase invalida [line 351] (killed 3)
+    ~ CartService.updateCartItem rechaza cualquier cantidad cuando el inventario es cero | clase limite [line 365] (covered 11)
+    ~ CartService.updateCartItem rechaza la cantidad 0 por no ser un entero positivo | clase invalida [line 378] (covered 9)
+    ~ CartService.updateCartItem rechaza la cantidad -2 por no ser un entero positivo | clase invalida [line 378] (covered 9)
+    ~ CartService.updateCartItem rechaza la cantidad 1.5 por no ser un entero positivo | clase invalida [line 378] (covered 9)
+    ✓ CartService.removeCartItem elimina un ítem existente | clase valida [line 394] (killed 3)
+    ~ CartService.removeCartItem elimina un ítem con el id mínimo 1 | clase limite [line 405] (covered 4)
+    ✓ CartService.removeCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida [line 415] (killed 3)
+
+Ran 5.86 tests per mutant on average.
+----------------|------------------|----------|-----------|------------|----------|----------|
+                | % Mutation score |          |           |            |          |          |
+File            |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+All files       | 100.00 |  100.00 |       66 |         0 |          0 |        0 |        0 |
+ cartService.js | 100.00 |  100.00 |       66 |         0 |          0 |        0 |        0 |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m00:59:09 (33168) INFO JsonReporter[39m Your report can be found at: file:///C:/ecommerce-api-src/reports/mutation/mutation.json
+[32m00:59:09 (33168) INFO HtmlReporter[39m Your report can be found at: file:///C:/ecommerce-api-src/reports/mutation/mutation.html
+[32m00:59:09 (33168) INFO MutationTestExecutor[39m Done in 14 seconds.

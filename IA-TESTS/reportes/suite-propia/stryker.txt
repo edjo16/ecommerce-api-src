@@ -1,0 +1,45 @@
+[32m00:56:43 (19000) INFO ProjectReader[39m Found 1 of 77 file(s) to be mutated.
+[32m00:56:44 (19000) INFO Instrumenter[39m Instrumented 1 source file(s) with 66 mutant(s)
+[32m00:56:44 (19000) INFO ConcurrencyTokenProvider[39m Creating 15 test runner process(es).
+[32m00:56:45 (19000) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m00:56:45 (19000) INFO DryRunExecutor[39m Starting initial test run (jest test runner with "perTest" coverage analysis). This may take a while.
+[32m00:56:47 (19000) INFO DryRunExecutor[39m Initial test run succeeded. Ran 22 tests in 1 second (net 82 ms, overhead 1838 ms).
+Mutation testing 98% (elapsed: <1m, remaining: n/a) 60/66 tested (0 survived, 0 timed out)
+
+All tests
+  routes/cart.test.js
+    ✘ Cart Routes POST /api/carts/:userId should create a new cart [line 30] (covered 0)
+    ✘ Cart Routes POST /api/carts/:cartId/items should add item to cart [line 49] (covered 0)
+    ✓ Cart Routes GET /api/carts/:cartId/items should return 404 when cart does not exist [line 56] (killed 2)
+    ✓ Cart Routes GET /api/carts/:cartId/items should return 400 when cart id wrong format [line 62] (killed 3)
+    ~ Cart Routes GET /api/carts/:cartId/items CP-07 | Consultar carrito inexistente | clase invalida [line 70] (covered 7)
+  services/cartService.test.js
+    ✓ CartService createCart CP-01 | Crear carrito para usuario | clase valida [line 30] (killed 2)
+    ✓ CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida [line 58] (killed 9)
+    ✓ CartService addItemToCart CP-03 | Rechazar producto inexistente | clase invalida [line 115] (killed 3)
+    ✓ CartService CP-04 | Rechazar cantidad superior al inventario | clase limite [line 144] (killed 3)
+    ✓ CartService CP-23 | Aceptar cantidad nueva igual al inventario | clase limite [line 163] (killed 1)
+    ✓ CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite [line 188] (killed 7)
+    ✓ CartService CP-20 | Aceptar cantidad acumulada igual al inventario | clase limite [line 223] (killed 2)
+    ~ CartService CP-05 | Rechazar cantidad cero | clase limite [line 259] (covered 13)
+    ~ CartService CP-06 | Rechazar cantidad negativa | clase invalida [line 279] (covered 13)
+    ~ CartService CP-08 | Acumular cantidad del mismo producto | clase valida [line 298] (covered 18)
+    ✓ CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida [line 333] (killed 15)
+    ✓ updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida [line 385] (killed 6)
+    ✓ CP-22 | Rechazar actualizaci�n por inventario insuficiente | clase l�mite [line 402] (killed 5)
+    ✓ CP-24 | Aceptar actualizacion con cantidad igual al inventario | clase limite [line 431] (killed 2)
+    ~ CP-25 | Actualizar cantidad valida dentro del inventario | clase valida [line 454] (covered 9)
+    ✓ removeCartItem CP-26 | Eliminar item existente del carrito | clase valida [line 477] (killed 3)
+    ✓ removeCartItem CP-27 | Rechazar eliminacion de item inexistente | clase invalida [line 494] (killed 3)
+
+Ran 3.15 tests per mutant on average.
+----------------|------------------|----------|-----------|------------|----------|----------|
+                | % Mutation score |          |           |            |          |          |
+File            |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+All files       | 100.00 |  100.00 |       66 |         0 |          0 |        0 |        0 |
+ cartService.js | 100.00 |  100.00 |       66 |         0 |          0 |        0 |        0 |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m00:56:58 (19000) INFO JsonReporter[39m Your report can be found at: file:///C:/ecommerce-api-src/reports/mutation/mutation.json
+[32m00:56:58 (19000) INFO HtmlReporter[39m Your report can be found at: file:///C:/ecommerce-api-src/reports/mutation/mutation.html
+[32m00:56:58 (19000) INFO MutationTestExecutor[39m Done in 14 seconds.

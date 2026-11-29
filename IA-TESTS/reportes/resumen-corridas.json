@@ -1,0 +1,854 @@
+{
+  "A1-antes": {
+    "total": 66,
+    "killed": 56,
+    "survived": 4,
+    "noCoverage": 6,
+    "timeout": 0,
+    "score": "84.85",
+    "testsPorArchivo": {
+      "tests/services/cartService.test.js": 13,
+      "tests/routes/cart.test.js": 5
+    },
+    "killers": {
+      "0": [
+        "services/cartService.test.js :: CartService createCart CP-01 | Crear carrito para usuario | clase valida"
+      ],
+      "1": [
+        "services/cartService.test.js :: CartService createCart CP-01 | Crear carrito para usuario | clase valida"
+      ],
+      "2": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "3": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "4": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "5": [
+        "services/cartService.test.js :: CartService addItemToCart CP-03 | Rechazar producto inexistente | clase invalida"
+      ],
+      "6": [
+        "services/cartService.test.js :: CartService addItemToCart CP-03 | Rechazar producto inexistente | clase invalida"
+      ],
+      "7": [
+        "services/cartService.test.js :: CartService addItemToCart CP-03 | Rechazar producto inexistente | clase invalida"
+      ],
+      "8": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "9": [
+        "services/cartService.test.js :: CartService CP-04 | Rechazar cantidad superior al inventario | clase limite"
+      ],
+      "11": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "12": [
+        "services/cartService.test.js :: CartService CP-04 | Rechazar cantidad superior al inventario | clase limite"
+      ],
+      "13": [
+        "services/cartService.test.js :: CartService CP-04 | Rechazar cantidad superior al inventario | clase limite"
+      ],
+      "14": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "15": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "16": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "17": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "18": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "19": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "20": [
+        "services/cartService.test.js :: CartService CP-20 | Aceptar cantidad acumulada igual al inventario | clase limite"
+      ],
+      "21": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "22": [
+        "services/cartService.test.js :: CartService CP-20 | Aceptar cantidad acumulada igual al inventario | clase limite"
+      ],
+      "23": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "24": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "25": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "26": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "27": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "28": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "29": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 400 when cart id wrong format"
+      ],
+      "30": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 400 when cart id wrong format"
+      ],
+      "32": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "33": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "34": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 404 when cart does not exist"
+      ],
+      "35": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 404 when cart does not exist"
+      ],
+      "36": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "37": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "38": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "39": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "40": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "41": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "42": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "43": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "44": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "45": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "46": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "47": [
+        "services/cartService.test.js :: updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida"
+      ],
+      "48": [
+        "services/cartService.test.js :: updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida"
+      ],
+      "49": [
+        "services/cartService.test.js :: updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida"
+      ],
+      "50": [
+        "services/cartService.test.js :: CP-22 | Rechazar actualizaci�n por inventario insuficiente | clase l�mite"
+      ],
+      "51": [
+        "services/cartService.test.js :: updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida"
+      ],
+      "52": [
+        "services/cartService.test.js :: updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida"
+      ],
+      "53": [
+        "services/cartService.test.js :: updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida"
+      ],
+      "55": [
+        "services/cartService.test.js :: CP-22 | Rechazar actualizaci�n por inventario insuficiente | clase l�mite"
+      ],
+      "57": [
+        "services/cartService.test.js :: CP-22 | Rechazar actualizaci�n por inventario insuficiente | clase l�mite"
+      ],
+      "58": [
+        "services/cartService.test.js :: CP-22 | Rechazar actualizaci�n por inventario insuficiente | clase l�mite"
+      ],
+      "59": [
+        "services/cartService.test.js :: CP-22 | Rechazar actualizaci�n por inventario insuficiente | clase l�mite"
+      ]
+    }
+  },
+  "A1-despues (suite propia)": {
+    "total": 66,
+    "killed": 66,
+    "survived": 0,
+    "noCoverage": 0,
+    "timeout": 0,
+    "score": "100.00",
+    "testsPorArchivo": {
+      "tests/services/cartService.test.js": 17,
+      "tests/routes/cart.test.js": 5
+    },
+    "killers": {
+      "0": [
+        "services/cartService.test.js :: CartService createCart CP-01 | Crear carrito para usuario | clase valida"
+      ],
+      "1": [
+        "services/cartService.test.js :: CartService createCart CP-01 | Crear carrito para usuario | clase valida"
+      ],
+      "2": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "3": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "4": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "5": [
+        "services/cartService.test.js :: CartService addItemToCart CP-03 | Rechazar producto inexistente | clase invalida"
+      ],
+      "6": [
+        "services/cartService.test.js :: CartService addItemToCart CP-03 | Rechazar producto inexistente | clase invalida"
+      ],
+      "7": [
+        "services/cartService.test.js :: CartService addItemToCart CP-03 | Rechazar producto inexistente | clase invalida"
+      ],
+      "8": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "9": [
+        "services/cartService.test.js :: CartService CP-04 | Rechazar cantidad superior al inventario | clase limite"
+      ],
+      "10": [
+        "services/cartService.test.js :: CartService CP-23 | Aceptar cantidad nueva igual al inventario | clase limite"
+      ],
+      "11": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "12": [
+        "services/cartService.test.js :: CartService CP-04 | Rechazar cantidad superior al inventario | clase limite"
+      ],
+      "13": [
+        "services/cartService.test.js :: CartService CP-04 | Rechazar cantidad superior al inventario | clase limite"
+      ],
+      "14": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "15": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "16": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "17": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "18": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "19": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "20": [
+        "services/cartService.test.js :: CartService CP-20 | Aceptar cantidad acumulada igual al inventario | clase limite"
+      ],
+      "21": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "22": [
+        "services/cartService.test.js :: CartService CP-20 | Aceptar cantidad acumulada igual al inventario | clase limite"
+      ],
+      "23": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "24": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "25": [
+        "services/cartService.test.js :: CartService CP-19 | Rechazar cantidad acumulada superior al inventario | clase limite"
+      ],
+      "26": [
+        "services/cartService.test.js :: CartService addItemToCart CP-02 | Agregar producto con inventario suficiente | clase valida"
+      ],
+      "27": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "28": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "29": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 400 when cart id wrong format"
+      ],
+      "30": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 400 when cart id wrong format"
+      ],
+      "31": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 400 when cart id wrong format"
+      ],
+      "32": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "33": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "34": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 404 when cart does not exist"
+      ],
+      "35": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 404 when cart does not exist"
+      ],
+      "36": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "37": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "38": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "39": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "40": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "41": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "42": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "43": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "44": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "45": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "46": [
+        "services/cartService.test.js :: CartService getCartItems CP-09 | Calcular subtotal impuesto y total | clase valida"
+      ],
+      "47": [
+        "services/cartService.test.js :: updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida"
+      ],
+      "48": [
+        "services/cartService.test.js :: updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida"
+      ],
+      "49": [
+        "services/cartService.test.js :: updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida"
+      ],
+      "50": [
+        "services/cartService.test.js :: CP-22 | Rechazar actualizaci�n por inventario insuficiente | clase l�mite"
+      ],
+      "51": [
+        "services/cartService.test.js :: updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida"
+      ],
+      "52": [
+        "services/cartService.test.js :: updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida"
+      ],
+      "53": [
+        "services/cartService.test.js :: updateCartItem CP-21 | Rechazar actualizacion de articulo inexistente | clase invalida"
+      ],
+      "54": [
+        "services/cartService.test.js :: CP-24 | Aceptar actualizacion con cantidad igual al inventario | clase limite"
+      ],
+      "55": [
+        "services/cartService.test.js :: CP-22 | Rechazar actualizaci�n por inventario insuficiente | clase l�mite"
+      ],
+      "56": [
+        "services/cartService.test.js :: CP-24 | Aceptar actualizacion con cantidad igual al inventario | clase limite"
+      ],
+      "57": [
+        "services/cartService.test.js :: CP-22 | Rechazar actualizaci�n por inventario insuficiente | clase l�mite"
+      ],
+      "58": [
+        "services/cartService.test.js :: CP-22 | Rechazar actualizaci�n por inventario insuficiente | clase l�mite"
+      ],
+      "59": [
+        "services/cartService.test.js :: CP-22 | Rechazar actualizaci�n por inventario insuficiente | clase l�mite"
+      ],
+      "60": [
+        "services/cartService.test.js :: removeCartItem CP-26 | Eliminar item existente del carrito | clase valida"
+      ],
+      "61": [
+        "services/cartService.test.js :: removeCartItem CP-26 | Eliminar item existente del carrito | clase valida"
+      ],
+      "62": [
+        "services/cartService.test.js :: removeCartItem CP-26 | Eliminar item existente del carrito | clase valida"
+      ],
+      "63": [
+        "services/cartService.test.js :: removeCartItem CP-27 | Rechazar eliminacion de item inexistente | clase invalida"
+      ],
+      "64": [
+        "services/cartService.test.js :: removeCartItem CP-27 | Rechazar eliminacion de item inexistente | clase invalida"
+      ],
+      "65": [
+        "services/cartService.test.js :: removeCartItem CP-27 | Rechazar eliminacion de item inexistente | clase invalida"
+      ]
+    }
+  },
+  "modelo-original (tal cual)": {
+    "total": 66,
+    "killed": 7,
+    "survived": 2,
+    "noCoverage": 57,
+    "timeout": 0,
+    "score": "10.61",
+    "testsPorArchivo": {
+      "tests/routes/cart.test.js": 5
+    },
+    "killers": {
+      "27": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 400 when cart id wrong format"
+      ],
+      "28": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 404 when cart does not exist"
+      ],
+      "29": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 400 when cart id wrong format"
+      ],
+      "30": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 400 when cart id wrong format"
+      ],
+      "32": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 404 when cart does not exist"
+      ],
+      "34": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 404 when cart does not exist"
+      ],
+      "35": [
+        "routes/cart.test.js :: Cart Routes GET /api/carts/:cartId/items should return 404 when cart does not exist"
+      ]
+    }
+  },
+  "modelo-original-marcada (diagnostica)": {
+    "total": 66,
+    "killed": 66,
+    "survived": 0,
+    "noCoverage": 0,
+    "timeout": 0,
+    "score": "100.00",
+    "testsPorArchivo": {
+      "tests/services/cartService.test.js": 36,
+      "tests/routes/cart.test.js": 5
+    },
+    "killers": {
+      "0": [
+        "services/cartService.test.js :: CartService.createCart crea un carrito para un userId válido | clase valida"
+      ],
+      "1": [
+        "services/cartService.test.js :: CartService.createCart crea un carrito para un userId válido | clase valida"
+      ],
+      "2": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "3": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "4": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "5": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza un producto inexistente con el mensaje exacto | clase invalida"
+      ],
+      "6": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza un producto inexistente con el mensaje exacto | clase invalida"
+      ],
+      "7": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza un producto inexistente con el mensaje exacto | clase invalida"
+      ],
+      "8": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "9": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza una cantidad mayor que el inventario | clase invalida"
+      ],
+      "10": [
+        "services/cartService.test.js :: CartService.addItemToCart acepta una cantidad igual al inventario disponible | clase limite"
+      ],
+      "11": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "12": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza una cantidad mayor que el inventario | clase invalida"
+      ],
+      "13": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza una cantidad mayor que el inventario | clase invalida"
+      ],
+      "14": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "15": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "16": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "17": [
+        "services/cartService.test.js :: CartService.addItemToCart suma la cantidad a una línea existente sin superar el inventario | clase valida"
+      ],
+      "18": [
+        "services/cartService.test.js :: CartService.addItemToCart suma la cantidad a una línea existente sin superar el inventario | clase valida"
+      ],
+      "19": [
+        "services/cartService.test.js :: CartService.addItemToCart suma la cantidad a una línea existente sin superar el inventario | clase valida"
+      ],
+      "20": [
+        "services/cartService.test.js :: CartService.addItemToCart suma la cantidad a una línea existente sin superar el inventario | clase valida"
+      ],
+      "21": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza cuando la suma con la línea existente supera el inventario | clase invalida"
+      ],
+      "22": [
+        "services/cartService.test.js :: CartService.addItemToCart acepta que la suma sea exactamente igual al inventario | clase limite"
+      ],
+      "23": [
+        "services/cartService.test.js :: CartService.addItemToCart suma la cantidad a una línea existente sin superar el inventario | clase valida"
+      ],
+      "24": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza cuando la suma con la línea existente supera el inventario | clase invalida"
+      ],
+      "25": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza cuando la suma con la línea existente supera el inventario | clase invalida"
+      ],
+      "26": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "27": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "28": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "29": [
+        "services/cartService.test.js :: CartService.getCartItems rechaza un id de carrito no numérico con el mensaje exacto | clase invalida"
+      ],
+      "30": [
+        "services/cartService.test.js :: CartService.getCartItems rechaza un id de carrito no numérico con el mensaje exacto | clase invalida"
+      ],
+      "31": [
+        "services/cartService.test.js :: CartService.getCartItems rechaza un id de carrito no numérico con el mensaje exacto | clase invalida"
+      ],
+      "32": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "33": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "34": [
+        "services/cartService.test.js :: CartService.getCartItems devuelve null cuando el carrito no existe | clase invalida"
+      ],
+      "35": [
+        "services/cartService.test.js :: CartService.getCartItems devuelve null cuando el carrito no existe | clase invalida"
+      ],
+      "36": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "37": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "38": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "39": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "40": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "41": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "42": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "43": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "44": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "45": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "46": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "47": [
+        "services/cartService.test.js :: CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida"
+      ],
+      "48": [
+        "services/cartService.test.js :: CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida"
+      ],
+      "49": [
+        "services/cartService.test.js :: CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida"
+      ],
+      "50": [
+        "services/cartService.test.js :: CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida"
+      ],
+      "51": [
+        "services/cartService.test.js :: CartService.updateCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida"
+      ],
+      "52": [
+        "services/cartService.test.js :: CartService.updateCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida"
+      ],
+      "53": [
+        "services/cartService.test.js :: CartService.updateCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida"
+      ],
+      "54": [
+        "services/cartService.test.js :: CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida"
+      ],
+      "55": [
+        "services/cartService.test.js :: CartService.updateCartItem rechaza una cantidad mayor que el inventario | clase invalida"
+      ],
+      "56": [
+        "services/cartService.test.js :: CartService.updateCartItem acepta una cantidad igual al inventario | clase limite"
+      ],
+      "57": [
+        "services/cartService.test.js :: CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida"
+      ],
+      "58": [
+        "services/cartService.test.js :: CartService.updateCartItem rechaza una cantidad mayor que el inventario | clase invalida"
+      ],
+      "59": [
+        "services/cartService.test.js :: CartService.updateCartItem rechaza una cantidad mayor que el inventario | clase invalida"
+      ],
+      "60": [
+        "services/cartService.test.js :: CartService.removeCartItem elimina un ítem existente | clase valida"
+      ],
+      "61": [
+        "services/cartService.test.js :: CartService.removeCartItem elimina un ítem existente | clase valida"
+      ],
+      "62": [
+        "services/cartService.test.js :: CartService.removeCartItem elimina un ítem existente | clase valida"
+      ],
+      "63": [
+        "services/cartService.test.js :: CartService.removeCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida"
+      ],
+      "64": [
+        "services/cartService.test.js :: CartService.removeCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida"
+      ],
+      "65": [
+        "services/cartService.test.js :: CartService.removeCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida"
+      ]
+    }
+  },
+  "modelo-revisada": {
+    "total": 66,
+    "killed": 66,
+    "survived": 0,
+    "noCoverage": 0,
+    "timeout": 0,
+    "score": "100.00",
+    "testsPorArchivo": {
+      "tests/services/cartService.test.js": 31,
+      "tests/routes/cart.test.js": 5
+    },
+    "killers": {
+      "0": [
+        "services/cartService.test.js :: CartService.createCart crea un carrito para un userId válido | clase valida"
+      ],
+      "1": [
+        "services/cartService.test.js :: CartService.createCart crea un carrito para un userId válido | clase valida"
+      ],
+      "2": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "3": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "4": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "5": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza un producto inexistente con el mensaje exacto | clase invalida"
+      ],
+      "6": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza un producto inexistente con el mensaje exacto | clase invalida"
+      ],
+      "7": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza un producto inexistente con el mensaje exacto | clase invalida"
+      ],
+      "8": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "9": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza una cantidad mayor que el inventario | clase invalida"
+      ],
+      "10": [
+        "services/cartService.test.js :: CartService.addItemToCart acepta una cantidad igual al inventario disponible | clase limite"
+      ],
+      "11": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "12": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza una cantidad mayor que el inventario | clase invalida"
+      ],
+      "13": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza una cantidad mayor que el inventario | clase invalida"
+      ],
+      "14": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "15": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "16": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "17": [
+        "services/cartService.test.js :: CartService.addItemToCart suma la cantidad a una línea existente sin superar el inventario | clase valida"
+      ],
+      "18": [
+        "services/cartService.test.js :: CartService.addItemToCart suma la cantidad a una línea existente sin superar el inventario | clase valida"
+      ],
+      "19": [
+        "services/cartService.test.js :: CartService.addItemToCart suma la cantidad a una línea existente sin superar el inventario | clase valida"
+      ],
+      "20": [
+        "services/cartService.test.js :: CartService.addItemToCart suma la cantidad a una línea existente sin superar el inventario | clase valida"
+      ],
+      "21": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza cuando la suma con la línea existente supera el inventario | clase invalida"
+      ],
+      "22": [
+        "services/cartService.test.js :: CartService.addItemToCart acepta que la suma sea exactamente igual al inventario | clase limite"
+      ],
+      "23": [
+        "services/cartService.test.js :: CartService.addItemToCart suma la cantidad a una línea existente sin superar el inventario | clase valida"
+      ],
+      "24": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza cuando la suma con la línea existente supera el inventario | clase invalida"
+      ],
+      "25": [
+        "services/cartService.test.js :: CartService.addItemToCart rechaza cuando la suma con la línea existente supera el inventario | clase invalida"
+      ],
+      "26": [
+        "services/cartService.test.js :: CartService.addItemToCart agrega una línea nueva cuando el producto existe y hay inventario | clase valida"
+      ],
+      "27": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "28": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "29": [
+        "services/cartService.test.js :: CartService.getCartItems rechaza un id de carrito no numérico con el mensaje exacto | clase invalida"
+      ],
+      "30": [
+        "services/cartService.test.js :: CartService.getCartItems rechaza un id de carrito no numérico con el mensaje exacto | clase invalida"
+      ],
+      "31": [
+        "services/cartService.test.js :: CartService.getCartItems rechaza un id de carrito no numérico con el mensaje exacto | clase invalida"
+      ],
+      "32": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "33": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "34": [
+        "services/cartService.test.js :: CartService.getCartItems devuelve null cuando el carrito no existe | clase invalida"
+      ],
+      "35": [
+        "services/cartService.test.js :: CartService.getCartItems devuelve null cuando el carrito no existe | clase invalida"
+      ],
+      "36": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "37": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "38": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "39": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "40": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "41": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "42": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "43": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "44": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "45": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "46": [
+        "services/cartService.test.js :: CartService.getCartItems calcula subtotal, impuesto y total por línea y en el resumen | clase valida"
+      ],
+      "47": [
+        "services/cartService.test.js :: CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida"
+      ],
+      "48": [
+        "services/cartService.test.js :: CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida"
+      ],
+      "49": [
+        "services/cartService.test.js :: CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida"
+      ],
+      "50": [
+        "services/cartService.test.js :: CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida"
+      ],
+      "51": [
+        "services/cartService.test.js :: CartService.updateCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida"
+      ],
+      "52": [
+        "services/cartService.test.js :: CartService.updateCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida"
+      ],
+      "53": [
+        "services/cartService.test.js :: CartService.updateCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida"
+      ],
+      "54": [
+        "services/cartService.test.js :: CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida"
+      ],
+      "55": [
+        "services/cartService.test.js :: CartService.updateCartItem rechaza una cantidad mayor que el inventario | clase invalida"
+      ],
+      "56": [
+        "services/cartService.test.js :: CartService.updateCartItem acepta una cantidad igual al inventario | clase limite"
+      ],
+      "57": [
+        "services/cartService.test.js :: CartService.updateCartItem actualiza la cantidad de un ítem dentro del inventario | clase valida"
+      ],
+      "58": [
+        "services/cartService.test.js :: CartService.updateCartItem rechaza una cantidad mayor que el inventario | clase invalida"
+      ],
+      "59": [
+        "services/cartService.test.js :: CartService.updateCartItem rechaza una cantidad mayor que el inventario | clase invalida"
+      ],
+      "60": [
+        "services/cartService.test.js :: CartService.removeCartItem elimina un ítem existente | clase valida"
+      ],
+      "61": [
+        "services/cartService.test.js :: CartService.removeCartItem elimina un ítem existente | clase valida"
+      ],
+      "62": [
+        "services/cartService.test.js :: CartService.removeCartItem elimina un ítem existente | clase valida"
+      ],
+      "63": [
+        "services/cartService.test.js :: CartService.removeCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida"
+      ],
+      "64": [
+        "services/cartService.test.js :: CartService.removeCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida"
+      ],
+      "65": [
+        "services/cartService.test.js :: CartService.removeCartItem rechaza un ítem inexistente con el mensaje exacto | clase invalida"
+      ]
+    }
+  }
+}
