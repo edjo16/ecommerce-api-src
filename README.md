@@ -8,14 +8,16 @@ Este único README integra las instrucciones y reglas funcionales originales de 
 
 | Componente | Versión / configuración comprobada |
 | --- | --- |
-| Node.js | `v22.23.4` (serie 22 LTS) |
-| npm | `10.9.9` |
-| Jest | Declarado en `package.json` como `^29.7.0` |
-| Supertest | Declarado en `package.json` como `^7.0.0` |
+| Node.js | `v22.12.0` local (serie 22 LTS); la CI usa Node 22 en `ubuntu-latest` |
+| npm | `10.9.0` local |
+| Jest | `29.7.0` instalado (`^29.7.0` en `package.json`) |
+| Supertest | `7.0.0` instalado (`^7.0.0` en `package.json`) |
+| ESLint | `9.39.5` instalado (`^9.16.0` en `package.json`) |
+| Stryker | `@stryker-mutator/core` y `jest-runner` `8.7.1` instalados |
 | Persistencia | Sequelize + SQLite (`sqlite3`) |
-| Archivo de bloqueo | `package-lock.json` presente |
+| Archivo de bloqueo | `package-lock.json` presente; se instala con `npm ci` |
 
-Las versiones de Node.js y npm corresponden al entorno utilizado para obtener las evidencias, no a una prueba de compatibilidad universal.
+Las versiones corresponden al entorno usado para generar las evidencias de este README, no a una prueba de compatibilidad universal.
 
 ## Instalación
 
@@ -223,14 +225,16 @@ npm.cmd test -- --runInBand
 
 Esto ejecuta el script `test` de `package.json` (`jest`). `--runInBand` evita correr los archivos de prueba en paralelo. En una consola distinta de PowerShell, ajustar la forma de definir `NODE_ENV`.
 
-**Resultado documentado en la evidencia académica:** 5 suites (4 PASS, 1 FAIL) y 34 pruebas (32 PASS, 2 FAIL). Los dos fallos funcionales identificados corresponden a:
+**Resultado actual (commit `0ac8057`):** 5 suites (5 PASS) y 38 pruebas (38 PASS).
 
-| Hallazgo | Caso | Entrada | Resultado observado bajo mocks | Resultado esperado |
+Los dos defectos documentados siguen vigentes en `services/cartService.js`. Sus pruebas se declaran con `it.failing` en `tests/services/cartService.test.js` (líneas 259 y 279): Jest las marca como correctas mientras el defecto exista, y **fallan en cuanto el código se corrige**, por lo que entonces debe quitarse `.failing`. Así la suite queda en verde sin ocultar los hallazgos, y Stryker puede completar su corrida inicial.
+
+| Hallazgo | Caso | Entrada | Comportamiento actual | Comportamiento esperado |
 | --- | --- | --- | --- | --- |
-| H-01 | CP-05 | Cantidad `0` | La promesa se resolvió | Debía rechazarse |
-| H-02 | CP-06 | Cantidad `-1` | La promesa se resolvió | Debía rechazarse |
+| H-01 | CP-05 | Cantidad `0` | La promesa se resuelve | Debe rechazarse |
+| H-02 | CP-06 | Cantidad `-1` | La promesa se resuelve | Debe rechazarse |
 
-Se mantuvieron las aserciones para documentar los defectos. Por esa razón Jest puede devolver un código de salida distinto de cero: esto **no implica por sí mismo** que la instalación sea incorrecta. Los hallazgos provienen de pruebas unitarias con mocks; no prueban una inserción real de esas cantidades en SQLite.
+Los hallazgos provienen de pruebas unitarias con mocks; no prueban una inserción real de esas cantidades en SQLite.
 
 ### Ejecutar y revisar cobertura de ramas
 
@@ -239,35 +243,92 @@ $env:NODE_ENV = 'test'
 npm.cmd run test:coverage -- --runInBand
 ```
 
-El script de `package.json` ejecuta `jest --coverage --detectOpenHandles --forceExit`. La evidencia previa indica:
+El script ejecuta `jest --coverage --detectOpenHandles --forceExit`. El reporte se escribe en `coverage/` (ignorado por git); la vista HTML está en `coverage/lcov-report/index.html`.
 
-| Archivo | Cobertura de ramas |
-| --- | ---: |
-| `services/cartService.js` | **83.33 %** |
-| `services/productService.js` | **84.61 %** |
-| Proyecto completo (`All files`) | 26.35 % |
+Resultados de la corrida del commit `0ac8057`:
 
-Ambos servicios asignados superan el mínimo académico de **70 % de ramas por servicio**. El porcentaje global incluye otros módulos no evaluados dentro de ese mínimo. Los porcentajes se deben cotejar con el informe generado en la versión final del proyecto. Adjuntar el reporte de Jest/cobertura como evidencia independiente del informe académico de cuatro páginas, conforme a las indicaciones de la asignación.
+| Archivo | Cobertura de ramas | Cobertura de líneas |
+| --- | ---: | ---: |
+| `services/cartService.js` | **100 %** | 100 % |
+| `services/productService.js` | **84.61 %** | 84.21 % |
+| Proyecto completo (`All files`) | 28.37 % | 50.71 % |
+
+Ambos servicios asignados superan el mínimo académico de **70 % de ramas por servicio**. El porcentaje global incluye módulos sin pruebas dedicadas: `services/checkoutService.js` y `services/pricing.js` tienen 0 % de ramas. Las reglas de cobro (descuentos, impuestos y envío) no tienen cobertura automatizada en esta suite; queda como trabajo pendiente.
+
+Adjuntar el reporte de Jest/cobertura como evidencia independiente del informe académico, conforme a las indicaciones de la asignación.
 
 ### Evidencia, limitaciones y verificación final
 
-Los hallazgos CP-05 y CP-06 muestran que una cobertura alta no garantiza la corrección funcional. En la evidencia de cobertura, las líneas 93–103 de `services/cartService.js` quedaron sin cubrir; se documentó como trabajo futuro verificar la eliminación exitosa de un ítem y el rechazo de un identificador inexistente. Estas pruebas adicionales **no** se presentan como ejecutadas.
+Los hallazgos CP-05 y CP-06 muestran que una cobertura alta no garantiza la corrección funcional. En la evidencia anterior, las líneas 93–103 de `services/cartService.js` (`updateCartItem` y `removeCartItem`) no tenían cobertura. Hoy están cubiertas por CP-24 a CP-27, que verifican la actualización con cantidad en el límite del inventario, la eliminación de un ítem y el rechazo de un ítem inexistente.
 
 ### Verificación de reproducibilidad
 
-Se verificó la instalación y ejecución de la suite desde una copia limpia del proyecto, utilizando Node.js v22.23.4 y npm 10.9.9.
+Se verificó la instalación y ejecución de la suite desde una copia limpia del proyecto, utilizando Node.js v22.12.0 y npm 10.9.0.
 
-La instalación mediante `npm.cmd ci` fue satisfactoria. Jest ejecutó **34 pruebas: 32 PASS y 2 FAIL**, correspondientes a los hallazgos H-01 y H-02.
+La instalación mediante `npm.cmd ci` fue satisfactoria. Jest ejecutó **38 pruebas: 38 PASS**. Los hallazgos H-01 y H-02 se mantienen como `it.failing` (ver la sección de resultados).
 
-La cobertura de ramas alcanzó **83.33 % en `cartService.js` y 84.61 % en `productService.js`**, superando el mínimo requerido del 70 % por servicio.
+La cobertura de ramas alcanzó **100 % en `cartService.js` y 84.61 % en `productService.js`**, superando el mínimo requerido del 70 % por servicio.
 **Contenido sugerido del ZIP de entrega:** carpetas `models/`, `routes/`, `services/`, `tests/`, y demás código fuente necesario; `package.json`, `package-lock.json`, un único `README.md`, informe académico y reporte auténtico de cobertura. No incluir `node_modules`, credenciales, archivos `.env` con secretos ni copias duplicadas del README.
+
+## Lint
+
+```bash
+npm run lint
+```
+
+El script ejecuta `npx eslint models services routes` con la configuración de `eslint.config.mjs` (reglas `@eslint/js` recomendadas). Un código de salida distinto de cero indica errores de lint. El alcance del script son las carpetas `models/`, `services/` y `routes/`; `app.js`, `server.js` y `tests/` no se incluyen.
+
+## Integración continua (CI)
+
+El workflow está en `.github/workflows/ci.yml` y se ejecuta en cada `push` y en cada `pull_request`. Corre en `ubuntu-latest` con Node.js 22 y ejecuta, en orden:
+
+1. `npm ci`
+2. `npm run lint`
+3. `npm test` (con `NODE_ENV=test`, para que Sequelize use SQLite en memoria)
+
+Si el lint o la suite fallan, el job termina en rojo. Las corridas están en la pestaña **Actions** del repositorio: <https://github.com/edjo16/ecommerce-api-src/actions/workflows/ci.yml>
+
+Para reproducir la misma verificación localmente:
+
+```powershell
+$env:NODE_ENV = 'test'
+npm.cmd ci
+npm.cmd run lint
+npm.cmd test
+```
 
 ## Ejecutar mutation testing con stryker
 
-Para ejecutar mutation testing con stryker, deben ejecutar el siguiente comando:
+La configuración está en `stryker.config.json`: `mutate` limitado a `services/cartService.js`, `testRunner` `jest` y `coverageAnalysis` `perTest`. Los reportes se generan en `reports/mutation/`.
 
-```bash
-npx stryker run
+Se documentan tres corridas (sección de resultados abajo):
+
+| # | Corrida | Qué representa | Comando |
+| --- | --- | --- | --- |
+| 1 | **Antes** | Pruebas originales (`3d25a07`), con H-01 y H-02 como `it.failing` para que la corrida inicial no aborte | ver abajo |
+| 2 | **Después** | Estado actual del código y las pruebas (`0ac8057`) | `npx stryker run` |
+| 3 | **Reproducción** | Misma versión que la corrida 2, en una copia limpia con `npm ci` | `npx stryker run` |
+
+Comando para las corridas 2 y 3:
+
+```powershell
+$env:NODE_ENV = 'test'
+npm.cmd ci
+npx.cmd stryker run
 ```
 
-Eso generará un reporte en el archivo `reports/mutation.html` que pueden abrir con cualquier navegador.
+Para la corrida 1 se usa una copia del proyecto en el commit `3d25a07`, con la misma `stryker.config.json` y CP-05 y CP-06 cambiadas de `it(` a `it.failing(`. Stryker 8 aborta si la corrida inicial tiene pruebas fallidas, y esas dos pruebas fallan sin el cambio.
+
+El reporte HTML queda en `reports/mutation/mutation.html`, y el JSON en `reports/mutation/mutation.json`. Abrir el HTML con cualquier navegador.
+
+### Resultados de las tres corridas
+
+| Corrida | Mutantes | Killed | Survived | No coverage | Mutation score | Pruebas iniciales |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1. Antes (`3d25a07`) | 66 | 56 | 4 | 6 | **84.85 %** | 18 |
+| 2. Después (`0ac8057`) | 66 | 66 | 0 | 0 | **100.00 %** | 22 |
+| 3. Reproducción (`0ac8057`, copia limpia) | 66 | 66 | 0 | 0 | **100.00 %** | 22 |
+
+La corrida 1 deja 10 mutantes sin matar: 4 sobrevivientes (oráculo débil y frontera no probada en `addItemToCart` y `updateCartItem`) y 6 sin cobertura (`removeCartItem` sin pruebas). Las pruebas CP-23 a CP-27 los matan en la corrida 2. El score de 100 % mide solo los mutantes de `services/cartService.js`; no garantiza la corrección funcional.
+
+Las corridas 2 y 3 coinciden, por lo que el resultado es reproducible.
