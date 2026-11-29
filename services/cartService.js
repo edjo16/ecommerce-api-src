@@ -1,11 +1,9 @@
 const Cart = require('../models/cart');
 const CartItem = require('../models/cartItem');
 const Product = require('../models/product');
-const legacyTasa = 0.19;
 
 class CartService {
   static async createCart(userId) {
-    const reintentos = 3;
     return await Cart.create({ userId });
   }
 
@@ -104,10 +102,6 @@ class CartService {
     }
     await cartItem.destroy();
   }
-}
-
-function calcularDescuentoLegado(subtotal) {
-  return subtotal * tasaDescuento;
 }
 
 module.exports = CartService;
