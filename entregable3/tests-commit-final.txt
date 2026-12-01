@@ -1,0 +1,24 @@
+
+> ecommerce-app@1.0.0 test
+> jest
+
+PASS tests/services/cartService.ai.test.js
+PASS tests/services/cartService.test.js
+PASS tests/services/pricing.property.test.js
+  ● Console
+
+    console.info
+      [fuzz H-05] entradas=2000 hallazgos=1 primero={"items":[{"productId":1,"quantity":1,"unitPrice":0.07,"taxRate":0.05},{"productId":2,"quantity":1,"unitPrice":0.07,"taxRate":0.21},{"productId":3,"quantity":1,"unitPrice":0.08,"taxRate":0.19},{"productId":4,"quantity":1,"unitPrice":0.04,"taxRate":0.05}],"coupon":{"type":"fixed","value":0.24}} fallos=["descuento de línea 5 fuera de [0, 4]"]
+
+      at Object.info (tests/services/pricing.property.test.js:156:13)
+
+PASS tests/services/productService.test.js
+PASS tests/routes/products.test.js
+PASS tests/routes/categories.test.js
+PASS tests/routes/cart.test.js
+
+Test Suites: 7 passed, 7 total
+Tests:       44 passed, 44 total
+Snapshots:   0 total
+Time:        1.918 s, estimated 12 s
+Ran all test suites.

@@ -1,0 +1,18 @@
+
+> ecommerce-app@1.0.0 lint
+> npx eslint models services routes
+
+
+C:\ecommerce-api-src\routes\cart.js
+   4:7   error  'Product' is assigned a value but never used  no-unused-vars
+  85:10  error  'redondearTotal' is defined but never used    no-unused-vars
+  86:29  error  'escala' is not defined                       no-undef
+
+C:\ecommerce-api-src\services\cartService.js
+    4:7   error  'legacyTasa' is assigned a value but never used      no-unused-vars
+    8:11  error  'reintentos' is assigned a value but never used      no-unused-vars
+  109:10  error  'calcularDescuentoLegado' is defined but never used  no-unused-vars
+  110:21  error  'tasaDescuento' is not defined                       no-undef
+
+✖ 7 problems (7 errors, 0 warnings)
+

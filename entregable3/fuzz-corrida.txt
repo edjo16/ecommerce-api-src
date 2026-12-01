@@ -1,0 +1,17 @@
+  console.info
+    [fuzz H-05] entradas=2000 hallazgos=1 primero={"items":[{"productId":1,"quantity":1,"unitPrice":0.07,"taxRate":0.05},{"productId":2,"quantity":1,"unitPrice":0.07,"taxRate":0.21},{"productId":3,"quantity":1,"unitPrice":0.08,"taxRate":0.19},{"productId":4,"quantity":1,"unitPrice":0.04,"taxRate":0.05}],"coupon":{"type":"fixed","value":0.24}} fallos=["descuento de línea 5 fuera de [0, 4]"]
+
+      at Object.info (tests/services/pricing.property.test.js:156:13)
+
+PASS tests/services/pricing.property.test.js
+  priceCheckout | propiedades de la especificación de cobro
+    √ conservación, base, envío, impuesto de línea y cupón se cumplen en 2000 entradas amplias | clase valida (76 ms)
+    √ las mismas propiedades se cumplen en 2000 entradas de montos pequeños | clase limite (58 ms)
+    √ H-05 | el descuento de cada línea queda entre 0 y su subtotal en 2000 entradas de montos pequeños | clase limite (66 ms)
+    √ H-05 | caso concreto: líneas de 0.02, 0.02, 0.02 y 0.01 con cupón fijo de 0.05 | clase limite (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        0.632 s, estimated 3 s
+Ran all test suites matching /tests\\services\\pricing.property.test.js/i.
