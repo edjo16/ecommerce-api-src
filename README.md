@@ -270,4 +270,65 @@ Para ejecutar mutation testing con stryker, deben ejecutar el siguiente comando:
 npx stryker run
 ```
 
-Eso generará un reporte en el archivo `reports/mutation.html` que pueden abrir con cualquier navegador.
+Eso generará un reporte en el archivo `reports/mutation/mutation.html` que pueden abrir con cualquier navegador.
+
+## Comparación de pruebas con IA
+
+Para reproducir la comparación de las tres suites de pruebas, se utiliza Node.js 22 LTS, Jest y Stryker.
+
+### Preparación del entorno
+
+Desde la raíz del repositorio, ejecutar en PowerShell:
+
+```powershell
+npm.cmd ci
+$env:NODE_ENV = 'test'
+```
+
+### Ejecución de las tres suites
+
+**1. Suite propia**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\IA-TESTS\scripts\correr-corrida.ps1 -Corrida suite-propia
+```
+
+**2. Modelo sin editar**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\IA-TESTS\scripts\correr-corrida.ps1 -Corrida modelo-original
+```
+
+**3. Modelo revisado**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\IA-TESTS\scripts\correr-corrida.ps1 -Corrida modelo-revisada
+```
+
+El script sustituye temporalmente los archivos de pruebas correspondientes, ejecuta Jest y Stryker, almacena los reportes y restaura la suite propia.
+
+Se recomienda ejecutar las corridas en una copia independiente del repositorio, puesto que los reportes existentes pueden sobrescribirse.
+
+### Configuración de mutación
+
+Las tres suites utilizan el mismo archivo `stryker.config.json`, con el alcance de mutación limitado a `services/cartService.js`.
+
+### Resultados documentados
+
+| Suite | Mutantes eliminados | Mutation Score |
+| --- | ---: | ---: |
+| Suite propia | 66/66 | 100.00 % |
+| Modelo sin editar | 7/66 | 10.61 % |
+| Modelo revisado | 66/66 | 100.00 % |
+
+La suite del modelo sin editar presenta un error de importación conocido. Su resultado se conserva como evidencia del experimento original.
+
+### Ubicación de los reportes
+
+- Suite propia: `IA-TESTS/reportes/suite-propia/`
+- Modelo sin editar: `IA-TESTS/reportes/modelo-original/`
+- Modelo revisado: `IA-TESTS/reportes/modelo-revisada/`
+
+Cada carpeta contiene las evidencias de ejecución correspondientes.
+
+El prompt original, las pruebas conservadas, el memo y el registro de IA se encuentran en `IA-TESTS/`.

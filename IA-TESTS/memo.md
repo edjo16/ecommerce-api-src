@@ -2,7 +2,7 @@
 
 **Fecha:** 29/11/2026
 **Asunto:** Comparación de la suite propia (A1), las pruebas del modelo sin editar y las pruebas del modelo revisadas, con Stryker.
-**Anexos:** tabla comparativa, registro de IA y reportes de cada corrida en `entregable2/`.
+**Anexos:** tabla comparativa, registro de IA y reportes de cada corrida en `IA-TESTS/`.
 
 ## 1. Método
 

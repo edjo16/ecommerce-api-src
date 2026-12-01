@@ -20,9 +20,9 @@ $reglas = @(
     (Rango 164 166)
 ) -join "`n"
 
-$plantilla = Leer 'entregable2\prompt\plantilla-prompt.md'
+$plantilla = Leer 'IA-TESTS\prompt\plantilla-prompt.md'
 $prompt = $plantilla.Replace('{{CARTSERVICE}}', (Leer 'services\cartService.js')).Replace('{{CART}}', (Leer 'models\cart.js')).Replace('{{CARTITEM}}', (Leer 'models\cartItem.js')).Replace('{{PRODUCT}}', (Leer 'models\product.js')).Replace('{{REGLAS}}', $reglas)
 
-$salida = Join-Path $root 'entregable2\prompt\prompt-modelo-cartService.md'
+$salida = Join-Path $root 'IA-TESTS\prompt\prompt-modelo-cartService.md'
 [System.IO.File]::WriteAllText($salida, $prompt + "`n", $utf8)
 Write-Output "Prompt escrito en $salida ($((Get-Item $salida).Length) bytes)"

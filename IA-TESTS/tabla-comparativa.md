@@ -2,7 +2,7 @@
 
 Servicio: `services/cartService.js`. Configuración de Stryker idéntica en todas las corridas (`stryker.config.json` sin cambios). Mismos 66 mutantes generados en todas las corridas, porque el código bajo prueba no cambió.
 
-Fecha de medición: 29/11/2026. Reportes completos en `entregable2/reportes/<corrida>/`.
+Fecha de medición: 29/11/2026. Reportes completos en `IA-TESTS/reportes/<corrida>/`.
 
 ## 1. Resultados de ejecución
 
@@ -72,9 +72,9 @@ En la corrida "tal cual" (solo rutas), los mutantes 31 y 33 siguen vivos. El 31 
 
 | Artefacto | Ruta |
 | --- | --- |
-| Prompt | `entregable2/prompt/prompt-modelo-cartService.md` |
-| Pruebas originales (sin editar) | `entregable2/pruebas/modelo-original/cartService.test.js.txt` |
-| Variante diagnóstica | `entregable2/pruebas/modelo-original-marcada/cartService.test.js.txt` |
-| Pruebas revisadas | `entregable2/pruebas/modelo-revisada/cartService.test.js.txt` |
-| Suite propia (A1 final) | `entregable2/pruebas/suite-propia/cartService.test.js.txt` y `cart.test.js.txt` |
-| Resumen de datos | `entregable2/reportes/resumen-corridas.json` |
+| Prompt | `IA-TESTS/prompt/prompt-modelo-cartService.md` |
+| Pruebas originales (sin editar) | `IA-TESTS/pruebas/modelo-original/cartService.test.js.txt` |
+| Variante diagnóstica | `IA-TESTS/pruebas/modelo-original-marcada/cartService.test.js.txt` |
+| Pruebas revisadas | `IA-TESTS/pruebas/modelo-revisada/cartService.test.js.txt` |
+| Suite propia (A1 final) | `IA-TESTS/pruebas/suite-propia/cartService.test.js.txt` y `cart.test.js.txt` |
+| Resumen de datos | `IA-TESTS/reportes/resumen-corridas.json` |

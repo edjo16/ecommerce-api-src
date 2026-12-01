@@ -6,7 +6,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$e2 = Join-Path $root 'entregable2'
+$e2 = Join-Path $root 'IA-TESTS'
 $svcDst = Join-Path $root 'tests\services\cartService.test.js'
 $rtDst = Join-Path $root 'tests\routes\cart.test.js'
 $propiaSvc = Join-Path $e2 'pruebas\suite-propia\cartService.test.js.txt'

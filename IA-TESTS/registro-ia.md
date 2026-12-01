@@ -16,9 +16,9 @@ El subagente recibió una instrucción de sesión que le impedía leer otros arc
 
 | Artefacto | Ruta | SHA-256 |
 | --- | --- | --- |
-| Plantilla del prompt | `entregable2/prompt/plantilla-prompt.md` | `6DA5DEC76315F6B09B11BF4033D2E150F81EAA0EA0F104240590C02D1E777A14` |
-| Prompt final (entregado al subagente) | `entregable2/prompt/prompt-modelo-cartService.md` | `1B799AF8941517E5C8EB88EA7C8F4E06B6E9AD350710BF87CC89D6B64D63FDDF` |
-| Script que lo construye | `entregable2/scripts/construir-prompt.ps1` | No aplica |
+| Plantilla del prompt | `IA-TESTS/prompt/plantilla-prompt.md` | `6DA5DEC76315F6B09B11BF4033D2E150F81EAA0EA0F104240590C02D1E777A14` |
+| Prompt final (entregado al subagente) | `IA-TESTS/prompt/prompt-modelo-cartService.md` | `1B799AF8941517E5C8EB88EA7C8F4E06B6E9AD350710BF87CC89D6B64D63FDDF` |
+| Script que lo construye | `IA-TESTS/scripts/construir-prompt.ps1` | No aplica |
 
 **Fuentes incluidas.** `services/cartService.js` completo; `models/cart.js`, `models/cartItem.js` y `models/product.js` completos; `README.md` líneas 87–105 (alta, ítem y carrito de la URL, consulta de total), 154–156 (formato de errores) y 158–166 (tabla de errores del carrito).
 
@@ -32,7 +32,7 @@ El subagente recibió una instrucción de sesión que le impedía leer otros arc
 
 ## 4. Corridas
 
-Todas las corridas usan `entregable2/scripts/correr-corrida.ps1`. Ese script copia la suite a `tests/`, ejecuta Jest y Stryker con la misma configuración, guarda los reportes, restaura la suite propia de A1 y verifica el hash.
+Todas las corridas usan `IA-TESTS/scripts/correr-corrida.ps1`. Ese script copia la suite a `tests/`, ejecuta Jest y Stryker con la misma configuración, guarda los reportes, restaura la suite propia de A1 y verifica el hash.
 
 | Corrida | Resultado Jest | Resultado Stryker | Notas |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Todas las corridas usan `entregable2/scripts/correr-corrida.ps1`. Ese script cop
 | `modelo-original-marcada` (diagnóstica) | 57 / 57 pasan | 66 / 66, 100 % | Solo corrige rutas y marca 8 casos con `it.failing`. |
 | `modelo-revisada` | 52 / 52 pasan | 66 / 66, 100 % | Versión revisada. |
 
-Verificación adicional: se ejecutaron las cuatro pruebas marcadas `it.failing` sin el marcado, en un archivo temporal que se eliminó después. Las cuatro fallan con `Received promise resolved instead of rejected`. Salida en `entregable2/reportes/verificacion-failing.txt`.
+Verificación adicional: se ejecutaron las cuatro pruebas marcadas `it.failing` sin el marcado, en un archivo temporal que se eliminó después. Las cuatro fallan con `Received promise resolved instead of rejected`. Salida en `IA-TESTS/reportes/verificacion-failing.txt`.
 
 ## 5. Revisión crítica
 
@@ -72,7 +72,7 @@ Revisé el archivo de la variante diagnóstica línea por línea. Los números d
 3. **Reportes del repositorio sobrescritos.** Las corridas escribieron en `reports/mutation/`. Se restauraron desde `HEAD` con `git show`, y el contenido coincide.
 4. **Historial del repositorio.** Mientras se trabajaba, apareció el commit `74b14b2 PART 1. Mutation test...` (autor Armando Nieto). Contiene los cambios de A1 y el `.gitignore` con `entregables.md`. No lo creé yo, y no lo modifiqué.
 5. **Carpeta `docs/` sin rastrear.** Apareció en el árbol de trabajo. No la creé y no la toqué.
-6. **Restauración de la suite propia.** Después de cada corrida, `tests/` se restauró y se comprobó con hash contra `entregable2/pruebas/suite-propia/`. Coinciden.
+6. **Restauración de la suite propia.** Después de cada corrida, `tests/` se restauró y se comprobó con hash contra `IA-TESTS/pruebas/suite-propia/`. Coinciden.
 
 ## 7. Límites de este registro
 
